@@ -4,72 +4,133 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lotus Neo — Laboratorio de Ingeniería de Software | Henrik Anderson Oloroso</title>
-  <meta name="description" content="Lotus Neo: ecosistema de proyectos backend, bases de datos relacionales, automatización con n8n y Docker desarrollado por Henrik Anderson Oloroso.">
+  <meta name="description" content="Lotus Neo — Laboratorio de ingeniería de software de Henrik Anderson Oloroso García: APIs REST OOP por capas, datos SQL-First &amp; vectoriales en Qdrant, automatización con n8n, Docker y criptografía Zero-Knowledge.">
+  <meta name="author" content="Henrik Anderson Oloroso García (Anderson-Oloroso)">
+  <meta name="theme-color" content="#070A12">
+  <link rel="canonical" href="https://lotusneo.dev/">
+
+  <!-- OpenGraph & Twitter Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lotusneo.dev/">
+  <meta property="og:site_name" content="Lotus Neo · Anderson-Oloroso">
+  <meta property="og:title" content="Lotus Neo — Laboratorio de Ingeniería de Software">
+  <meta property="og:description" content="Construyo backends modulares, bases de datos bien modeladas y automatizaciones con IA que no improvisan. Explora Minerva-lib, Orion Link, Prisma Vault y DevFolio.">
+  <meta property="og:image" content="https://lotusneo.dev/img/flower-dark.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lotus Neo — Software Engineering Lab">
+  <meta name="twitter:description" content="Layered REST APIs, SQL-First &amp; Vector Databases, Grounded RAG Automation &amp; Zero-Knowledge Security.">
+
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
-  <!-- Bootstrap 5.3.3 CDN (Optimizado con SRI para máximo rendimiento y reducción de tamaño del repo) -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 CDN (con SRI para integridad criptográfica y cero bloat en el repositorio) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="css/styles.css">
   <script>
-    try { var t = localStorage.getItem('ln-theme'); if (t) document.documentElement.setAttribute('data-bs-theme', t); } catch (e) {}
+    try {
+      var savedTheme = localStorage.getItem('ln-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-bs-theme', savedTheme);
+      }
+    } catch (e) {}
   </script>
 </head>
 <body>
+  <a class="visually-hidden-focusable ln-skip-link" href="#main-content" data-i18n="a11y_skip">Saltar al contenido principal</a>
+
+  <!-- Top Scroll Progress Rail -->
+  <div class="ln-scroll-track" aria-hidden="true">
+    <div class="ln-scroll-fill" id="scrollProgress"></div>
+  </div>
+
+  <!-- Interactive Prism Constellation Canvas Backdrop -->
+  <canvas id="prismCanvas" class="ln-bg-canvas" aria-hidden="true"></canvas>
 
   <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg fixed-top ln-nav">
-    <div class="container">
-      <a class="navbar-brand" href="#inicio" aria-label="Lotus Neo">
-        <img class="logo-light" src="img/nav-light.webp" alt="Lotus Neo">
-        <img class="logo-dark" src="img/nav-dark.webp" alt="Lotus Neo">
-      </a>
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top ln-nav" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio" aria-label="Lotus Neo">
+          <img class="logo-light" src="img/nav-light.webp" alt="Lotus Neo">
+          <img class="logo-dark" src="img/nav-dark.webp" alt="Lotus Neo">
+        </a>
 
-      <div class="d-flex align-items-center gap-2 order-lg-last">
-        <button class="ln-btn-icon" id="langBtn" type="button" aria-label="Cambiar idioma / Change language">EN</button>
-        <button class="ln-btn-icon" id="themeBtn" type="button" aria-label="Cambiar tema">
-          <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        </button>
-        <button class="navbar-toggler ln-burger" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menú">
-          <i></i><i></i><i></i>
-        </button>
+        <div class="d-flex align-items-center gap-2 order-lg-last">
+          <a class="btn ln-btn-devfolio d-none d-sm-inline-flex align-items-center gap-1" href="https://devfolio.lotusneo.dev/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="nav_devfolio">DevFolio</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button class="ln-btn-icon" id="langBtn" type="button" aria-label="Cambiar idioma / Change language">EN</button>
+          <button class="ln-btn-icon" id="themeBtn" type="button" aria-label="Cambiar tema / Toggle theme">
+            <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button class="navbar-toggler ln-burger" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menú">
+            <i></i><i></i><i></i>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto me-lg-3">
+            <li class="nav-item"><a class="nav-link" href="#inicio" data-i18n="nav_home">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#filosofia" data-i18n="nav_philosophy">Filosofía</a></li>
+            <li class="nav-item"><a class="nav-link" href="#arquitectura" data-i18n="nav_architecture">Arquitectura</a></li>
+            <li class="nav-item"><a class="nav-link" href="#proyectos" data-i18n="nav_projects">Ecosistema</a></li>
+            <li class="nav-item"><a class="nav-link" href="#creador" data-i18n="nav_creator">Creador</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto" data-i18n="nav_contact">Contacto</a></li>
+          </ul>
+        </div>
       </div>
+    </nav>
+  </header>
 
-      <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav ms-auto me-lg-3">
-          <li class="nav-item"><a class="nav-link" href="#inicio" data-i18n="nav_home">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="#filosofia" data-i18n="nav_philosophy">Filosofía</a></li>
-          <li class="nav-item"><a class="nav-link" href="#proyectos" data-i18n="nav_projects">Proyectos</a></li>
-          <li class="nav-item"><a class="nav-link" href="#creador" data-i18n="nav_creator">Creador</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contacto" data-i18n="nav_contact">Contacto</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <main>
+  <main id="main-content">
     <!-- HERO -->
     <section class="ln-hero" id="inicio">
       <div class="container text-center position-relative">
-        <div class="ln-emblem">
-          <img class="logo-light" src="img/flower-light.webp" alt="Emblema de Lotus Neo">
-          <img class="logo-dark" src="img/flower-dark.webp" alt="Emblema de Lotus Neo">
+        <div class="ln-emblem-stage mx-auto">
+          <span class="ln-orbit-ring ln-orbit-outer" aria-hidden="true"></span>
+          <span class="ln-orbit-ring ln-orbit-inner" aria-hidden="true"></span>
+          <div class="ln-emblem">
+            <img class="logo-light" src="img/flower-light.webp" alt="Emblema de Lotus Neo">
+            <img class="logo-dark" src="img/flower-dark.webp" alt="Emblema de Lotus Neo">
+          </div>
         </div>
-        <p class="ln-tag mb-2" data-i18n="hero_badge">LABORATORIO DE SOFTWARE POR HENRIK ANDERSON OLOROSO</p>
+
+        <div class="ln-pill-badge mx-auto mb-3">
+          <span class="ln-pulse-dot" aria-hidden="true"></span>
+          <span class="ln-mono" data-i18n="hero_badge">LOTUS NEO · LABORATORIO DE INGENIERÍA DE SOFTWARE</span>
+        </div>
+
         <h1 class="ln-title mx-auto" data-i18n="hero_title">Transformando la complejidad en código limpio y escalable.</h1>
-        <p class="ln-sub mx-auto" data-i18n="hero_sub">Lotus Neo reúne mis proyectos y soluciones en APIs REST con Node.js y Express, bases de datos relacionales en MySQL y PostgreSQL, automatizaciones con n8n y entornos contenerizados con Docker.</p>
-        <div class="d-flex flex-wrap justify-content-center gap-3">
-          <a class="btn ln-btn-primary" href="#proyectos" data-i18n="hero_cta1">Explorar Proyectos</a>
-          <a class="btn ln-btn-secondary" href="https://devfolio.lotusneo.dev/" target="_blank" rel="noopener" data-i18n="hero_cta_devfolio">Portafolio DevFolio →</a>
-          <a class="btn ln-btn-secondary" href="https://github.com/Anderson-Oloroso?tab=repositories" target="_blank" rel="noopener" data-i18n="hero_cta2">Ver Repositorios</a>
+        <p class="ln-sub mx-auto" data-i18n="hero_sub">Construyo backends modulares, bases de datos bien modeladas y automatizaciones con IA que no improvisan. Con Node.js, PostgreSQL/MySQL, Docker, Qdrant y n8n transformo procesos manuales en sistemas rápidos, seguros y verificables.</p>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+          <a class="btn ln-btn-primary" href="#proyectos" data-i18n="hero_cta1">Explorar Ecosistema</a>
+          <a class="btn ln-btn-outline-prism" href="https://devfolio.lotusneo.dev/" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta_devfolio">Portafolio Interactivo (DevFolio) ↗</a>
+          <a class="btn ln-btn-secondary" href="https://github.com/Anderson-Oloroso?tab=repositories" target="_blank" rel="noopener noreferrer" data-i18n="hero_cta2">GitHub (@Anderson-Oloroso)</a>
         </div>
-        <div class="ln-telemetry-strip mx-auto mt-4">
-          <span>Node.js · Express 5</span>
-          <span>PostgreSQL · MySQL</span>
-          <span>Qdrant · Gemini RAG</span>
-          <span>Docker · n8n</span>
+
+        <!-- Lab Telemetry Strip -->
+        <div class="ln-telemetry-grid mx-auto">
+          <div class="ln-telemetry-cell">
+            <span class="ln-telemetry-num">03</span>
+            <span class="ln-telemetry-label" data-i18n="tel_core">Sistemas Núcleo en Vivo</span>
+          </div>
+          <div class="ln-telemetry-cell">
+            <span class="ln-telemetry-num">SQL+Vec</span>
+            <span class="ln-telemetry-label" data-i18n="tel_data">PostgreSQL · MySQL · Qdrant</span>
+          </div>
+          <div class="ln-telemetry-cell">
+            <span class="ln-telemetry-num">E2EE+RLS</span>
+            <span class="ln-telemetry-label" data-i18n="tel_sec">Seguridad en Frontera</span>
+          </div>
+          <div class="ln-telemetry-cell">
+            <span class="ln-telemetry-num">ES · EN</span>
+            <span class="ln-telemetry-label" data-i18n="tel_lang">Nativo &amp; C1 Técnico</span>
+          </div>
         </div>
       </div>
     </section>
@@ -77,156 +138,311 @@
     <!-- FILOSOFÍA -->
     <section class="ln-section" id="filosofia">
       <div class="container">
-        <h2 class="ln-h2" data-i18n="phi_title">El significado de Lotus Neo</h2>
-        <p class="ln-lead" data-i18n="phi_lead">Dos palabras, una forma concreta de construir software.</p>
+        <div class="ln-reveal">
+          <p class="ln-section-kicker ln-mono" data-i18n="phi_kicker">01 · IDENTIDAD DE INGENIERÍA</p>
+          <h2 class="ln-h2" data-i18n="phi_title">El significado de Lotus Neo</h2>
+          <p class="ln-lead" data-i18n="phi_lead">Dos palabras, una metodología concreta para diseñar software confiable desde los datos hasta la frontera de seguridad.</p>
+        </div>
+
         <div class="row g-4">
-          <div class="col-md-6">
-            <article class="ln-card h-100">
+          <div class="col-md-6 ln-reveal">
+            <article class="ln-card ln-card-prism h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="ln-icon-badge" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3c3.5 4.5 3.5 10.5 0 15-3.5-4.5-3.5-10.5 0-15z"/>
+                    <path d="M12 18c-5.2-1.8-8-5.6-7.6-10 3.8 1.2 6.4 4.7 7.6 10z"/>
+                    <path d="M12 18c5.2-1.8 8-5.6 7.6-10-3.8 1.2-6.4 4.7-7.6 10z"/>
+                  </svg>
+                </span>
+                <span class="ln-mono ln-chip-subtle">DATA-FIRST · ORDER</span>
+              </div>
               <h3>Lotus</h3>
               <p class="ln-tag" data-i18n="phi_lotus_tag">Del lodo a la luz</p>
-              <p data-i18n="phi_lotus">Estructuro lógica, esquemas relacionales normalizados y procedimientos almacenados claros para que cada aplicación sea mantenible y confiable.</p>
+              <p data-i18n="phi_lotus">Estructuro requisitos antes de codificar, esquemas relacionales normalizados (DDL/DML/DQL) y procedimientos almacenados claros para que cada aplicación nazca mantenible, trazable y sin deuda técnica oculta.</p>
             </article>
           </div>
-          <div class="col-md-6">
-            <article class="ln-card h-100">
+
+          <div class="col-md-6 ln-reveal">
+            <article class="ln-card ln-card-prism h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="ln-icon-badge" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </span>
+                <span class="ln-mono ln-chip-subtle">RAG · DOCKER · SECURITY</span>
+              </div>
               <h3>Neo</h3>
               <p class="ln-tag" data-i18n="phi_neo_tag">Automatización y proyección</p>
-              <p data-i18n="phi_neo">Integro flujos automatizados en n8n, Docker y buenas prácticas de ingeniería con proyección hacia sistemas escalables y ciberseguridad.</p>
+              <p data-i18n="phi_neo">Integro flujos inteligentes en n8n con búsqueda semántica en Qdrant, contenedores Docker reproducibles, pruebas automatizadas y cifrado Zero-Knowledge con proyección directa hacia ciberseguridad.</p>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PROYECTOS -->
-    <section class="ln-section" id="proyectos">
+    <!-- ARQUITECTURA INTERACTIVA (4 PILARES DE METODOLOGÍA) -->
+    <section class="ln-section" id="arquitectura">
       <div class="container">
-        <h2 class="ln-h2" data-i18n="pro_title">Ecosistema de proyectos</h2>
-        <p class="ln-lead" data-i18n="pro_lead">Repositorios y aplicaciones desarrolladas en el ecosistema de proyectos.</p>
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4">
-            <article class="ln-card ln-proj h-100 d-flex flex-column justify-content-between">
-              <div>
-                <div class="ln-bar"></div>
-                <h3>Minerva-lib</h3>
-                <p class="ln-tag" data-i18n="pro_minerva_tag">Node.js · Express · MySQL · Docker</p>
-                <p data-i18n="pro_minerva">Gestor de libros para biblioteca con API, interfaz web y entorno contenerizado para administrar catálogo y préstamos.</p>
-              </div>
-              <div class="mt-4 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
-                <a href="https://minerva-lib.netlify.app/" target="_blank" rel="noopener" class="ln-url mt-0">minerva-lib.netlify.app</a>
-                <a href="https://github.com/Anderson-Oloroso/minerva-lib" target="_blank" rel="noopener" class="small fw-semibold text-decoration-underline" data-i18n="pro_code">GitHub →</a>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <article class="ln-card ln-proj h-100 d-flex flex-column justify-content-between">
-              <div>
-                <div class="ln-bar"></div>
-                <h3>Orion Link</h3>
-                <p class="ln-tag" data-i18n="pro_orion_tag">Node.js · Express 5 · MySQL · Docker</p>
-                <p data-i18n="pro_orion">Sistema CRM de soporte técnico y operaciones ISP (FTTH) con diagnóstico óptico remoto, detección de fallas en cajas NAP y control RBAC.</p>
-              </div>
-              <div class="mt-4 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
-                <a href="https://orion-link.netlify.app" target="_blank" rel="noopener" class="ln-url mt-0">orion-link.netlify.app</a>
-                <a href="https://github.com/Anderson-Oloroso/orion-link-frontend" target="_blank" rel="noopener" class="small fw-semibold text-decoration-underline" data-i18n="pro_code">GitHub →</a>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <article class="ln-card ln-proj h-100 d-flex flex-column justify-content-between">
-              <div>
-                <div class="ln-bar"></div>
-                <h3>Prisma Vault</h3>
-                <p class="ln-tag" data-i18n="pro_prisma_tag">TypeScript · React 19 · Argon2id · PostgreSQL</p>
-                <p data-i18n="pro_prisma">Bóveda personal Zero-Knowledge con cifrado 100% cliente (XChaCha20-Poly1305), 2FA WebAuthn/TOTP sin SMS y recuperación resiliente en 3 capas.</p>
-              </div>
-              <div class="mt-4 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
-                <a href="https://prisma-vault.lotusneo.dev" target="_blank" rel="noopener" class="ln-url mt-0">prisma-vault.lotusneo.dev</a>
-                <a href="https://github.com/Anderson-Oloroso/prisma-vault" target="_blank" rel="noopener" class="small fw-semibold text-decoration-underline" data-i18n="pro_code">GitHub →</a>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <article class="ln-card ln-proj h-100 d-flex flex-column justify-content-between">
-              <div>
-                <div class="ln-bar"></div>
-                <h3>DevFolio</h3>
-                <p class="ln-tag" data-i18n="pro_devfolio_tag">React 19 · TypeScript · Canvas 3D · Netlify</p>
-                <p data-i18n="pro_devfolio">Portafolio de ingeniería bilingüe (ES/EN) con motor 3D al scroll, sincronización en vivo con GitHub y formulario serverless validado.</p>
-              </div>
-              <div class="mt-4 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
-                <a href="https://devfolio.lotusneo.dev" target="_blank" rel="noopener" class="ln-url mt-0">devfolio.lotusneo.dev</a>
-                <a href="https://github.com/Anderson-Oloroso/devfolio" target="_blank" rel="noopener" class="small fw-semibold text-decoration-underline" data-i18n="pro_code">GitHub →</a>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <article class="ln-card ln-proj h-100 d-flex flex-column justify-content-between">
-              <div>
-                <div class="ln-bar"></div>
-                <h3>QTrail &amp; Tessa</h3>
-                <p class="ln-tag" data-i18n="pro_rag_tag">Gemini Embeddings · Qdrant · n8n · Express 5</p>
-                <p data-i18n="pro_rag">Búsqueda semántica híbrida y asistentes RAG empresariales con rol inalterable, filtros de payload y memoria conversacional.</p>
-              </div>
-              <div class="mt-4 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
-                <a href="https://github.com/Anderson-Oloroso/qtrail" target="_blank" rel="noopener" class="ln-url mt-0">github.com/…/qtrail</a>
-                <a href="https://github.com/Anderson-Oloroso/tessa" target="_blank" rel="noopener" class="small fw-semibold text-decoration-underline" data-i18n="pro_tessa_code">Tessa →</a>
-              </div>
-            </article>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <article class="ln-card ln-proj h-100 d-flex flex-column justify-content-between">
-              <div>
-                <div class="ln-bar"></div>
-                <h3>NightOwl Mini-SOC</h3>
-                <p class="ln-tag" data-i18n="pro_nightowl_tag">C++ · FastAPI · Express 5 TS · OWASP</p>
-                <p data-i18n="pro_nightowl">Plataforma defensiva anti-SSRF con verificación DNS/HTTP, sonda C++, Outbox transaccional en PostgreSQL y base vectorial OWASP.</p>
-              </div>
-              <div class="mt-4 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
-                <a href="https://github.com/Anderson-Oloroso/nightowl" target="_blank" rel="noopener" class="ln-url mt-0">github.com/…/nightowl</a>
-                <a href="https://github.com/Anderson-Oloroso/nightowl" target="_blank" rel="noopener" class="small fw-semibold text-decoration-underline" data-i18n="pro_code">GitHub →</a>
-              </div>
-            </article>
-          </div>
+        <div class="ln-reveal">
+          <p class="ln-section-kicker ln-mono" data-i18n="arch_kicker">02 · METODOLOGÍA OPERATIVA</p>
+          <h2 class="ln-h2" data-i18n="arch_title">Cómo se construye cada sistema en Lotus Neo</h2>
+          <p class="ln-lead" data-i18n="arch_lead">Selecciona una capa arquitectónica para inspeccionar su contrato de ingeniería y flujo de datos verificado.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- CREADOR & STACK -->
-    <section class="ln-section" id="creador">
-      <div class="container">
-        <div class="ln-card">
-          <div class="row g-4 align-items-center">
-            <div class="col-lg-7">
-              <p class="ln-tag mb-1" data-i18n="cr_badge">CREADOR · CIUDAD DE GUATEMALA</p>
-              <h2 class="ln-h2">Henrik Anderson Oloroso</h2>
-              <p class="mb-3" data-i18n="cr_role">Técnico en desarrollo de Software · APIs REST, Bases de Datos, Docker y n8n</p>
-              <p class="mb-4" data-i18n="cr_bio">Enfocado en APIs REST con Node.js y Express, modelado relacional con PostgreSQL y MySQL, contenerización con Docker, automatización con n8n y Prompt Engineering, con proyección hacia software escalable y ciberseguridad.</p>
-              <div class="d-flex flex-wrap gap-2">
-                <a class="btn ln-btn-primary" href="https://devfolio.lotusneo.dev/" target="_blank" rel="noopener" data-i18n="cr_portfolio">Ver Portafolio (DevFolio)</a>
-                <a class="btn ln-btn-secondary" href="https://github.com/Anderson-Oloroso" target="_blank" rel="noopener">GitHub</a>
-                <a class="btn ln-btn-secondary" href="https://www.linkedin.com/in/Anderson-oloroso" target="_blank" rel="noopener">LinkedIn</a>
+        <div class="row g-4 align-items-stretch ln-reveal">
+          <div class="col-lg-5 d-flex flex-column gap-2" role="tablist" aria-label="Architectural Layers">
+            <button type="button" class="ln-layer-tab active" data-layer="data" role="tab" aria-selected="true">
+              <span class="ln-mono ln-layer-num">01</span>
+              <div>
+                <strong class="d-block" data-i18n="arch_t1">Ingeniería de Datos SQL-First &amp; Vectorial</strong>
+                <small data-i18n="arch_s1">requirements/ → ddl/ → dml/ → dql/ + Qdrant</small>
+              </div>
+            </button>
+
+            <button type="button" class="ln-layer-tab" data-layer="backend" role="tab" aria-selected="false">
+              <span class="ln-mono ln-layer-num">02</span>
+              <div>
+                <strong class="d-block" data-i18n="arch_t2">Backends OOP Modulares en Capas</strong>
+                <small data-i18n="arch_s2">routes → controllers → services → repositories</small>
+              </div>
+            </button>
+
+            <button type="button" class="ln-layer-tab" data-layer="ai" role="tab" aria-selected="false">
+              <span class="ln-mono ln-layer-num">03</span>
+              <div>
+                <strong class="d-block" data-i18n="arch_t3">IA Fundamentada, RAG &amp; Orquestación</strong>
+                <small data-i18n="arch_s3">Gemini Embeddings → Payload Filter → Rol Inalterable</small>
+              </div>
+            </button>
+
+            <button type="button" class="ln-layer-tab" data-layer="security" role="tab" aria-selected="false">
+              <span class="ln-mono ln-layer-num">04</span>
+              <div>
+                <strong class="d-block" data-i18n="arch_t4">Ciberseguridad Zero-Knowledge &amp; Contenedores</strong>
+                <small data-i18n="arch_s4">Argon2id / XChaCha20 · JWT RBAC · Docker · Bruno</small>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="ln-card ln-inspector-card h-100 d-flex flex-column justify-content-between" id="archInspector" aria-live="polite">
+              <div>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <span class="ln-mono ln-status-pill" id="archBadge">SQL-FIRST &amp; DATA MODELING</span>
+                  <span class="ln-mono small text-secondary" id="archProof">minerva-lib · orion-link · tech-zone</span>
+                </div>
+                <h3 class="mb-3" id="archHeading">Ingeniería de Datos SQL-First &amp; Vectorial</h3>
+                <p class="mb-4" id="archBody">Antes de exponer endpoints se definen alcance, diagrama entidad-relación y scripts separados en DDL, DML transaccional (triggers y procedimientos almacenados) y consultas DQL optimizadas con índices.</p>
+              </div>
+
+              <div class="ln-pipeline-box">
+                <span class="ln-mono d-block mb-2 ln-pipeline-caption" data-i18n="arch_pipeline_lbl">CONTRATO DE EJECUCIÓN</span>
+                <div class="d-flex flex-wrap align-items-center gap-2" id="archNodes">
+                  <span class="ln-node">requirements/</span>
+                  <span class="ln-arrow">→</span>
+                  <span class="ln-node">ddl/ schema</span>
+                  <span class="ln-arrow">→</span>
+                  <span class="ln-node">dml/ triggers</span>
+                  <span class="ln-arrow">→</span>
+                  <span class="ln-node">dql/ analytics</span>
+                </div>
               </div>
             </div>
-            <div class="col-lg-5">
-              <h3 class="h6 text-uppercase mb-3" style="letter-spacing:.08em; color: var(--ln-text-2);" data-i18n="stk_title">Stack & Herramientas</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS NÚCLEO -->
+    <section class="ln-section" id="proyectos">
+      <div class="container">
+        <div class="ln-reveal">
+          <p class="ln-section-kicker ln-mono" data-i18n="pro_kicker">03 · SISTEMAS EN PRODUCCIÓN</p>
+          <h2 class="ln-h2" data-i18n="pro_title">Ecosistema Núcleo Lotus Neo</h2>
+          <p class="ln-lead" data-i18n="pro_lead">Tres plataformas insignia desplegadas en producción con arquitectura documentada, bases de datos reales y código auditable.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- 01 · Minerva-lib -->
+          <div class="col-md-6 col-lg-4 ln-reveal">
+            <article class="ln-card ln-proj h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="ln-proj-visual mb-4" aria-hidden="true">
+                  <svg viewBox="0 0 280 92" class="w-100 h-100">
+                    <rect x="20" y="20" width="54" height="52" rx="8" fill="rgba(230,57,70,0.14)" stroke="#e63946" stroke-width="1.5"/>
+                    <rect x="113" y="14" width="54" height="64" rx="8" fill="rgba(255,107,53,0.18)" stroke="#ff6b35" stroke-width="1.7"/>
+                    <rect x="206" y="20" width="54" height="52" rx="8" fill="rgba(255,209,102,0.12)" stroke="#ffd166" stroke-width="1.5"/>
+                    <line x1="74" y1="46" x2="113" y2="46" stroke="#ff6b35" stroke-width="1.6" stroke-dasharray="4 3"/>
+                    <line x1="167" y1="46" x2="206" y2="46" stroke="#ffd166" stroke-width="1.6" stroke-dasharray="4 3"/>
+                    <text x="47" y="49" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono" font-size="9">Express</text>
+                    <text x="140" y="49" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono" font-size="9">MySQL Pool</text>
+                    <text x="233" y="49" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono" font-size="9">Docker</text>
+                  </svg>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <span class="ln-mono ln-status-live" data-i18n="pro_status_live">EN VIVO</span>
+                  <span class="ln-mono small text-secondary">01 / CORE</span>
+                </div>
+                <h3>Minerva-lib</h3>
+                <p class="ln-tag" data-i18n="pro_minerva_tag">Node.js · Express · MySQL · Docker</p>
+                <p class="mb-3" data-i18n="pro_minerva">Plataforma fullstack de gestión bibliotecaria con API REST JWT/RBAC, control transaccional de préstamos, ventas e inventario contenerizado con Docker Compose.</p>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="ln-mini-tag">JWT + RBAC</span>
+                  <span class="ln-mini-tag">MySQL InnoDB</span>
+                  <span class="ln-mini-tag">Bruno Tests</span>
+                </div>
+              </div>
+
+              <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                <a href="https://minerva-lib.netlify.app/" target="_blank" rel="noopener noreferrer" class="ln-url mt-0">minerva-lib.netlify.app ↗</a>
+                <a href="https://github.com/Anderson-Oloroso/minerva-lib" target="_blank" rel="noopener noreferrer" class="small fw-semibold ln-repo-link" data-i18n="pro_code">GitHub →</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 02 · Orion Link -->
+          <div class="col-md-6 col-lg-4 ln-reveal">
+            <article class="ln-card ln-proj h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="ln-proj-visual mb-4" aria-hidden="true">
+                  <svg viewBox="0 0 280 92" class="w-100 h-100">
+                    <path d="M 18 64 Q 76 18, 140 48 T 262 30" fill="none" stroke="#ff6b35" stroke-width="2" class="ln-pulse-line"/>
+                    <circle cx="52" cy="41" r="7" fill="#0b0f19" stroke="#e63946" stroke-width="2"/>
+                    <circle cx="140" cy="48" r="10" fill="rgba(255,107,53,0.2)" stroke="#ff6b35" stroke-width="2"/>
+                    <circle cx="228" cy="42" r="7" fill="#0b0f19" stroke="#ffd166" stroke-width="2"/>
+                    <text x="52" y="76" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono" font-size="8.5">NAP Box</text>
+                    <text x="140" y="76" text-anchor="middle" fill="#ffd166" font-family="JetBrains Mono" font-size="8.5">-18.4 dBm</text>
+                    <text x="228" y="76" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono" font-size="8.5">RBAC x4</text>
+                  </svg>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <span class="ln-mono ln-status-live" data-i18n="pro_status_live">EN VIVO</span>
+                  <span class="ln-mono small text-secondary">02 / CORE</span>
+                </div>
+                <h3>Orion Link</h3>
+                <p class="ln-tag" data-i18n="pro_orion_tag">Node.js · Express 5 OOP · MySQL 8 · Swagger</p>
+                <p class="mb-3" data-i18n="pro_orion">CRM de soporte técnico y operaciones ISP (FTTH) 100% orientado a objetos con diagnóstico óptico remoto (dBm), correlación de fallas NAP en 13 tablas InnoDB y despliegue Railway + Netlify.</p>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="ln-mini-tag">100% OOP</span>
+                  <span class="ln-mini-tag">Stored Procs</span>
+                  <span class="ln-mini-tag">Rate-Limit 429</span>
+                </div>
+              </div>
+
+              <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                <a href="https://orion-link.netlify.app" target="_blank" rel="noopener noreferrer" class="ln-url mt-0">orion-link.netlify.app ↗</a>
+                <a href="https://github.com/Anderson-Oloroso/orion-link-backend" target="_blank" rel="noopener noreferrer" class="small fw-semibold ln-repo-link" data-i18n="pro_code">GitHub →</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- 03 · Prisma Vault -->
+          <div class="col-md-6 col-lg-4 ln-reveal">
+            <article class="ln-card ln-proj h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="ln-proj-visual mb-4" aria-hidden="true">
+                  <svg viewBox="0 0 280 92" class="w-100 h-100">
+                    <circle cx="140" cy="44" r="32" fill="none" stroke="rgba(230,57,70,0.4)" stroke-width="1.4" stroke-dasharray="5 4"/>
+                    <circle cx="140" cy="44" r="22" fill="rgba(255,107,53,0.12)" stroke="#ff6b35" stroke-width="1.8"/>
+                    <polygon points="140,28 154,36 154,52 140,60 126,52 126,36" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="1.6"/>
+                    <text x="52" y="47" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono" font-size="8.5">Argon2id</text>
+                    <text x="228" y="47" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono" font-size="8.5">XChaCha20</text>
+                  </svg>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                  <span class="ln-mono ln-status-live" data-i18n="pro_status_live">EN VIVO</span>
+                  <span class="ln-mono small text-secondary">03 / CORE</span>
+                </div>
+                <h3>Prisma Vault</h3>
+                <p class="ln-tag" data-i18n="pro_prisma_tag">TypeScript · React 19 · Argon2id · PostgreSQL 17</p>
+                <p class="mb-3" data-i18n="pro_prisma">Bóveda personal Zero-Knowledge con cifrado 100% cliente en Web Worker (XChaCha20-Poly1305), 2FA WebAuthn/TOTP sin SMS, Row-Level Security en PostgreSQL 17 y recuperación en 3 capas BIP-39/X25519.</p>
+                <div class="d-flex flex-wrap gap-1 mb-3">
+                  <span class="ln-mini-tag">Zero-Knowledge</span>
+                  <span class="ln-mini-tag">WebAuthn 2FA</span>
+                  <span class="ln-mini-tag">PG17 RLS</span>
+                </div>
+              </div>
+
+              <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                <a href="https://prisma-vault.lotusneo.dev" target="_blank" rel="noopener noreferrer" class="ln-url mt-0">prisma-vault.lotusneo.dev ↗</a>
+                <a href="https://github.com/Anderson-Oloroso/prisma-vault" target="_blank" rel="noopener noreferrer" class="small fw-semibold ln-repo-link" data-i18n="pro_code">GitHub →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- DevFolio Interactive Showcase Bridge Banner -->
+        <div class="ln-card ln-devfolio-bridge mt-5 ln-reveal">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-8">
+              <span class="ln-mono ln-status-pill mb-2 d-inline-block" data-i18n="bridge_badge">PORTAFOLIO PRINCIPAL · DEVFOLIO.LOTUSNEO.DEV</span>
+              <h3 class="mb-2" data-i18n="bridge_title">¿Quieres inspeccionar los 14 proyectos arquitectónicos y mi CV interactivo?</h3>
+              <p class="mb-0" data-i18n="bridge_desc">En DevFolio encontrarás la vitrina completa sincronizada en vivo con mis 58 repositorios de GitHub (QTrail, Tessa, NightOwl Mini-SOC, Ecosfera, Sibila Desk, Aurora), el inspector de capas y el formulario de contacto directo.</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a class="btn ln-btn-primary w-100 w-lg-auto" href="https://devfolio.lotusneo.dev/" target="_blank" rel="noopener noreferrer" data-i18n="bridge_cta">Abrir DevFolio en Vivo ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREADOR & STACK CATEGORIZADO -->
+    <section class="ln-section" id="creador">
+      <div class="container">
+        <div class="ln-card ln-reveal">
+          <div class="row g-4 align-items-start">
+            <div class="col-lg-6">
+              <p class="ln-tag mb-1 ln-mono" data-i18n="cr_badge">CREADOR · CIUDAD DE GUATEMALA</p>
+              <h2 class="ln-h2">Henrik Anderson Oloroso García</h2>
+              <p class="mb-3 fw-semibold ln-role-accent" data-i18n="cr_role">Técnico en Desarrollo de Software · Backend, Datos, IA Aplicada &amp; Ciberseguridad</p>
+              <p class="mb-4" data-i18n="cr_bio">Profesional curioso, resiliente y enfocado en resultados verificables. Especializado en APIs REST modulares con Node.js y Express 5, modelado relacional Data-First (PostgreSQL / MySQL), recuperación semántica en Qdrant, automatización con n8n, Docker Compose y cifrado Zero-Knowledge.</p>
               <div class="d-flex flex-wrap gap-2">
-                <span class="ln-chip">JavaScript</span>
-                <span class="ln-chip">Node.js</span>
-                <span class="ln-chip">Express.js</span>
-                <span class="ln-chip">Python</span>
-                <span class="ln-chip">PostgreSQL</span>
-                <span class="ln-chip">PL/pgSQL</span>
-                <span class="ln-chip">MySQL</span>
-                <span class="ln-chip">Docker</span>
-                <span class="ln-chip">n8n</span>
-                <span class="ln-chip">TypeScript</span>
-                <span class="ln-chip">C++</span>
+                <a class="btn ln-btn-primary" href="https://devfolio.lotusneo.dev/" target="_blank" rel="noopener noreferrer" data-i18n="cr_portfolio">Abrir DevFolio ↗</a>
+                <a class="btn ln-btn-secondary" href="https://github.com/Anderson-Oloroso" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="btn ln-btn-secondary" href="https://www.linkedin.com/in/Anderson-oloroso" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <h3 class="h6 text-uppercase mb-0 ln-mono" style="letter-spacing:.08em; color: var(--ln-text-2);" data-i18n="stk_title">Stack &amp; Herramientas Verificadas</h3>
+              </div>
+
+              <!-- Stack Category Filter -->
+              <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Stack categories">
+                <button type="button" class="ln-filter-btn active" data-stack="all" data-i18n="stk_all">Todo</button>
+                <button type="button" class="ln-filter-btn" data-stack="backend" data-i18n="stk_backend">Backend</button>
+                <button type="button" class="ln-filter-btn" data-stack="data" data-i18n="stk_data">Datos</button>
+                <button type="button" class="ln-filter-btn" data-stack="ai" data-i18n="stk_ai">IA &amp; RAG</button>
+                <button type="button" class="ln-filter-btn" data-stack="sec" data-i18n="stk_sec">Seguridad &amp; Ops</button>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2" id="stackGrid">
+                <span class="ln-chip" data-cat="backend">Node.js 22 ESM</span>
+                <span class="ln-chip" data-cat="backend">Express 5 OOP</span>
+                <span class="ln-chip" data-cat="backend">TypeScript</span>
+                <span class="ln-chip" data-cat="backend">Python · FastAPI</span>
+                <span class="ln-chip" data-cat="backend">React 19 · Vite 6</span>
+                <span class="ln-chip" data-cat="data">PostgreSQL 17</span>
+                <span class="ln-chip" data-cat="data">PL/pgSQL · RLS</span>
+                <span class="ln-chip" data-cat="data">MySQL 8 InnoDB</span>
+                <span class="ln-chip" data-cat="data">Qdrant Vector DB</span>
+                <span class="ln-chip" data-cat="data">Redis</span>
+                <span class="ln-chip" data-cat="ai">Google Gemini API</span>
+                <span class="ln-chip" data-cat="ai">n8n Workflows</span>
+                <span class="ln-chip" data-cat="ai">SQLite Embeddings</span>
+                <span class="ln-chip" data-cat="sec">Docker Compose</span>
+                <span class="ln-chip" data-cat="sec">Argon2id / XChaCha20</span>
+                <span class="ln-chip" data-cat="sec">JWT · WebAuthn</span>
+                <span class="ln-chip" data-cat="sec">Vitest · Bruno</span>
+                <span class="ln-chip" data-cat="backend">C++</span>
               </div>
             </div>
           </div>
@@ -237,11 +453,17 @@
     <!-- CONTACTO -->
     <section class="ln-section text-center" id="contacto">
       <div class="container">
-        <h2 class="ln-h2" data-i18n="ct_title">¿Construimos algo sólido y eficiente?</h2>
-        <p class="ln-lead mx-auto" data-i18n="ct_lead">Escríbeme directamente para proyectos backend, automatización de flujos o colaboraciones técnicas.</p>
-        <div class="d-flex flex-wrap justify-content-center gap-3">
-          <a class="btn ln-btn-primary" href="https://devfolio.lotusneo.dev/#contact" target="_blank" rel="noopener" data-i18n="ct_cta">Enviar mensaje directo en DevFolio</a>
-          <a class="btn ln-btn-secondary" href="mailto:anderson.oloroso@lotusneo.dev">anderson.oloroso@lotusneo.dev</a>
+        <div class="ln-card ln-contact-card mx-auto ln-reveal">
+          <p class="ln-section-kicker ln-mono" data-i18n="ct_kicker">04 · COLABORACIÓN &amp; CONTACTO</p>
+          <h2 class="ln-h2" data-i18n="ct_title">¿Construimos algo sólido y verificable?</h2>
+          <p class="ln-lead mx-auto" data-i18n="ct_lead">Envía un mensaje directo a mi bandeja desde el formulario validado en DevFolio o copia mi correo institucional de laboratorio.</p>
+
+          <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            <a class="btn ln-btn-primary" href="https://devfolio.lotusneo.dev/#contact" target="_blank" rel="noopener noreferrer" data-i18n="ct_cta_form">Enviar Mensaje Directo (DevFolio) ↗</a>
+            <button type="button" class="btn ln-btn-secondary" id="copyStudioEmailBtn" data-email="anderson.oloroso@lotusneo.dev">
+              <span class="ln-mono">anderson.oloroso@lotusneo.dev</span> · <span id="copyLabel" data-i18n="ct_copy">Copiar</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -250,11 +472,12 @@
   <!-- FOOTER -->
   <footer class="ln-footer">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
-      <span data-i18n="footer_rights">© 2026 Lotus Neo · Henrik Anderson Oloroso.</span>
+      <span data-i18n="footer_rights">© 2026 Lotus Neo · Henrik Anderson Oloroso García.</span>
       <a class="ln-domain" href="https://lotusneo.dev">lotusneo.dev</a>
-      <div class="d-flex gap-3">
-        <a href="https://github.com/Anderson-Oloroso" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://devfolio.lotusneo.dev/" target="_blank" rel="noopener" data-i18n="footer_portfolio">DevFolio</a>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="https://devfolio.lotusneo.dev/" target="_blank" rel="noopener noreferrer" data-i18n="footer_portfolio">Portafolio (DevFolio)</a>
+        <a href="https://github.com/Anderson-Oloroso" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/Anderson-oloroso" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
   </footer>
@@ -263,6 +486,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="js/i18n.js"></script>
   <script src="js/theme.js"></script>
+  <script src="js/canvas.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
