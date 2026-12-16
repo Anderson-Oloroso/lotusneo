@@ -32,11 +32,40 @@
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
   background: var(--ln-bg);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 107, 53, .10), transparent 45%),
+    linear-gradient(to right, rgba(148, 163, 184, .035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, .035) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
   color: var(--ln-text);
   font-family: var(--ln-font);
   line-height: 1.65;
   overflow-x: hidden;
   transition: background-color .3s ease-in-out, color .3s ease-in-out;
+}
+
+.ln-telemetry-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ln-border);
+  background: var(--ln-surface);
+  font-family: var(--ln-font-tech);
+  font-size: .72rem;
+  letter-spacing: .04em;
+  color: var(--ln-text-2);
+}
+
+.ln-card {
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.ln-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 107, 53, .45);
 }
 a { text-decoration: none; }
 :focus-visible { outline: 2px solid var(--ln-orange); outline-offset: 3px; border-radius: 6px; }

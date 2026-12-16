@@ -62,7 +62,14 @@
         <p class="ln-sub mx-auto" data-i18n="hero_sub">Lotus Neo reúne mis proyectos y soluciones en APIs REST con Node.js y Express, bases de datos relacionales en MySQL y PostgreSQL, automatizaciones con n8n y entornos contenerizados con Docker.</p>
         <div class="d-flex flex-wrap justify-content-center gap-3">
           <a class="btn ln-btn-primary" href="#proyectos" data-i18n="hero_cta1">Explorar Proyectos</a>
+          <a class="btn ln-btn-secondary" href="https://devfolio.lotusneo.dev/" target="_blank" rel="noopener" data-i18n="hero_cta_devfolio">Portafolio DevFolio →</a>
           <a class="btn ln-btn-secondary" href="https://github.com/Anderson-Oloroso?tab=repositories" target="_blank" rel="noopener" data-i18n="hero_cta2">Ver Repositorios</a>
+        </div>
+        <div class="ln-telemetry-strip mx-auto mt-4">
+          <span>Node.js · Express 5</span>
+          <span>PostgreSQL · MySQL</span>
+          <span>Qdrant · Gemini RAG</span>
+          <span>Docker · n8n</span>
         </div>
       </div>
     </section>
@@ -141,6 +148,51 @@
               </div>
             </article>
           </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="ln-card ln-proj h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="ln-bar"></div>
+                <h3>DevFolio</h3>
+                <p class="ln-tag" data-i18n="pro_devfolio_tag">React 19 · TypeScript · Canvas 3D · Netlify</p>
+                <p data-i18n="pro_devfolio">Portafolio de ingeniería bilingüe (ES/EN) con motor 3D al scroll, sincronización en vivo con GitHub y formulario serverless validado.</p>
+              </div>
+              <div class="mt-4 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                <a href="https://devfolio.lotusneo.dev" target="_blank" rel="noopener" class="ln-url mt-0">devfolio.lotusneo.dev</a>
+                <a href="https://github.com/Anderson-Oloroso/devfolio" target="_blank" rel="noopener" class="small fw-semibold text-decoration-underline" data-i18n="pro_code">GitHub →</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="ln-card ln-proj h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="ln-bar"></div>
+                <h3>QTrail &amp; Tessa</h3>
+                <p class="ln-tag" data-i18n="pro_rag_tag">Gemini Embeddings · Qdrant · n8n · Express 5</p>
+                <p data-i18n="pro_rag">Búsqueda semántica híbrida y asistentes RAG empresariales con rol inalterable, filtros de payload y memoria conversacional.</p>
+              </div>
+              <div class="mt-4 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                <a href="https://github.com/Anderson-Oloroso/qtrail" target="_blank" rel="noopener" class="ln-url mt-0">github.com/…/qtrail</a>
+                <a href="https://github.com/Anderson-Oloroso/tessa" target="_blank" rel="noopener" class="small fw-semibold text-decoration-underline" data-i18n="pro_tessa_code">Tessa →</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="ln-card ln-proj h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="ln-bar"></div>
+                <h3>NightOwl Mini-SOC</h3>
+                <p class="ln-tag" data-i18n="pro_nightowl_tag">C++ · FastAPI · Express 5 TS · OWASP</p>
+                <p data-i18n="pro_nightowl">Plataforma defensiva anti-SSRF con verificación DNS/HTTP, sonda C++, Outbox transaccional en PostgreSQL y base vectorial OWASP.</p>
+              </div>
+              <div class="mt-4 pt-2 border-top border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                <a href="https://github.com/Anderson-Oloroso/nightowl" target="_blank" rel="noopener" class="ln-url mt-0">github.com/…/nightowl</a>
+                <a href="https://github.com/Anderson-Oloroso/nightowl" target="_blank" rel="noopener" class="small fw-semibold text-decoration-underline" data-i18n="pro_code">GitHub →</a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -156,7 +208,7 @@
               <p class="mb-3" data-i18n="cr_role">Técnico en desarrollo de Software · APIs REST, Bases de Datos, Docker y n8n</p>
               <p class="mb-4" data-i18n="cr_bio">Enfocado en APIs REST con Node.js y Express, modelado relacional con PostgreSQL y MySQL, contenerización con Docker, automatización con n8n y Prompt Engineering, con proyección hacia software escalable y ciberseguridad.</p>
               <div class="d-flex flex-wrap gap-2">
-                <a class="btn ln-btn-primary" href="https://anderson-oloroso.github.io/portfolio/" target="_blank" rel="noopener" data-i18n="cr_portfolio">Ver Portafolio</a>
+                <a class="btn ln-btn-primary" href="https://devfolio.lotusneo.dev/" target="_blank" rel="noopener" data-i18n="cr_portfolio">Ver Portafolio (DevFolio)</a>
                 <a class="btn ln-btn-secondary" href="https://github.com/Anderson-Oloroso" target="_blank" rel="noopener">GitHub</a>
                 <a class="btn ln-btn-secondary" href="https://www.linkedin.com/in/Anderson-oloroso" target="_blank" rel="noopener">LinkedIn</a>
               </div>
@@ -187,7 +239,10 @@
       <div class="container">
         <h2 class="ln-h2" data-i18n="ct_title">¿Construimos algo sólido y eficiente?</h2>
         <p class="ln-lead mx-auto" data-i18n="ct_lead">Escríbeme directamente para proyectos backend, automatización de flujos o colaboraciones técnicas.</p>
-        <a class="btn ln-btn-primary" href="mailto:anderson.oloroso@lotusneo.dev" data-i18n="ct_cta">Contactar a Henrik Anderson Oloroso</a>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a class="btn ln-btn-primary" href="https://devfolio.lotusneo.dev/#contact" target="_blank" rel="noopener" data-i18n="ct_cta">Enviar mensaje directo en DevFolio</a>
+          <a class="btn ln-btn-secondary" href="mailto:anderson.oloroso@lotusneo.dev">anderson.oloroso@lotusneo.dev</a>
+        </div>
       </div>
     </section>
   </main>
@@ -199,7 +254,7 @@
       <a class="ln-domain" href="https://lotusneo.dev">lotusneo.dev</a>
       <div class="d-flex gap-3">
         <a href="https://github.com/Anderson-Oloroso" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://anderson-oloroso.github.io/portfolio/" target="_blank" rel="noopener" data-i18n="footer_portfolio">Portafolio</a>
+        <a href="https://devfolio.lotusneo.dev/" target="_blank" rel="noopener" data-i18n="footer_portfolio">DevFolio</a>
       </div>
     </div>
   </footer>
